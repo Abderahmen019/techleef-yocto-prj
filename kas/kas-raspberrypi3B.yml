@@ -1,0 +1,38 @@
+header:
+  version: 14
+
+machine: raspberrypi3-64
+distro: poky
+target: core-image-minimal
+
+repos:
+  poky:
+    url: https://git.yoctoproject.org/poky/
+    commit: 7a59dc5ee6edd9596e87c2fbcd1f2594c06b3d1b
+    branch: scarthgap
+    path: layers/poky
+    layers:
+      meta:
+      meta-poky:
+
+  meta-openembedded:
+    url: http://git.openembedded.org/meta-openembedded
+    commit: 79a6f60dabad9e5b0e041efa91379447ef030482
+    branch: scarthgap
+    path: layers/meta-openembedded
+    layers:
+      meta-oe:
+      meta-python:
+
+  meta-raspberrypi:
+    url: https://github.com/agherzan/meta-raspberrypi/
+    path: layers/meta-raspberrypi
+    commit: 59a6a1b5dd1e21189adec49c61eae04ed3e70338
+    branch: scarthgap
+
+local_conf_header:
+  debug-tweaks: |
+    EXTRA_IMAGE_FEATURES += "debug-tweaks"
+  ssh: |
+    EXTRA_IMAGE_FEATURES += "ssh-server-openssh"   
+
